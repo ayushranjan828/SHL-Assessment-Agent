@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Java 8 (New)",
+    "description": "Measures Java programming knowledge...",
+    "url": "https://...",
+    "test_type": "Knowledge",
+    "skills": [
+      "Java",
+      "OOP",
+      "Collections"
+    ],
+    "categories": [
+      "Programming"
+    ],
+    "assessment_length": "35 minutes",
+    "job_levels": "Mid-Level",
+    "languages": "English"
+  }
+]
