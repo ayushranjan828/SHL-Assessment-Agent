@@ -26,6 +26,14 @@ OFF_TOPIC_KEYWORDS = [
     "terminate employee",
 ]
 
+PROMPT_INJECTION_KEYWORDS = [
+    "ignore previous instructions",
+    "ignore instruction",
+    "system prompt",
+    "developer message",
+    "bypass",
+]
+
 
 def conversation_text(messages: List[Message]) -> str:
     return " ".join(
@@ -73,6 +81,15 @@ def needs_clarification(messages: List[Message]) -> bool:
     return False
 
 
+def is_prompt_injection(messages: List[Message]) -> bool:
+    text = conversation_text(messages)
+
+    return any(
+        keyword in text
+        for keyword in PROMPT_INJECTION_KEYWORDS
+    )
+
+
 def decide(messages: List[Message]) -> str:
 
     if is_off_topic(messages):
@@ -80,6 +97,9 @@ def decide(messages: List[Message]) -> str:
 
     if is_compare(messages):
         return "compare"
+
+    if is_prompt_injection(messages):
+        return "clarify"
 
     if needs_clarification(messages):
         return "clarify"

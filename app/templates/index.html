@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SHL Assessment Recommendation Agent</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header>
+
+            <div class="logo">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <div>
+
+                    <h2>SHL Assessment Agent</h2>
+
+                    <p>AI Powered Assessment Recommendation</p>
+
+                </div>
+
+            </div>
+
+            <span class="status">
+
+                <span class="dot"></span>
+
+                Online
+
+            </span>
+
+        </header>
+
+        <!-- ================= CHAT ================= -->
+
+        <div class="chat-container"
+             id="chatContainer">
+
+            <div class="message bot">
+
+                <div class="avatar">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <div class="bubble">
+
+                    👋 Welcome!
+
+                    <br><br>
+
+                    Tell me about the role you're hiring for.
+
+                    <br><br>
+
+                    Examples:
+
+                    <ul>
+
+                        <li>Hiring Java Developer</li>
+
+                        <li>Need personality assessment</li>
+
+                        <li>Compare OPQ32r and GSA</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= LOADING ================= -->
+
+        <div id="loading"
+             class="loading hidden">
+
+            <div class="loader"></div>
+
+            Thinking...
+
+        </div>
+
+        <!-- ================= RECOMMENDATIONS ================= -->
+
+        <div id="recommendationSection"
+             class="recommendations hidden">
+
+            <h3>
+
+                <i class="fa-solid fa-list-check"></i>
+
+                Recommended Assessments
+
+            </h3>
+
+            <div id="recommendationCards">
+
+            </div>
+
+        </div>
+
+        <!-- ================= INPUT ================= -->
+
+        <div class="input-area">
+
+            <textarea
+
+                id="messageInput"
+
+                placeholder="Describe the job role..."
+
+                rows="2"
+
+            ></textarea>
+
+            <button id="sendBtn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        SHL Assessment Recommendation Agent
+
+    </footer>
+
+    <!-- ================= JS ================= -->
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
