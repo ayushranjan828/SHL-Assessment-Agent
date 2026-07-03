@@ -1,226 +1,200 @@
 # SHL Assessment Recommendation Agent
 
-A Retrieval-Augmented Generation (RAG) conversational agent that recommends SHL Individual Test Solutions using FastAPI, ChromaDB, Sentence Transformers, and the Mistral API.
+A web-based assistant for recommending SHL assessment solutions based on user queries. The app uses FastAPI for the backend, a simple chat-style frontend, and a retrieval layer to suggest relevant assessments from a local catalog.
 
----
+## What this project does
 
-## Features
+This application helps users:
 
-- FastAPI REST API
-- ChromaDB Vector Database
-- SentenceTransformer Embeddings
-- Mistral API Integration
-- SHL Catalog Scraper
-- Recommendation Engine
-- Assessment Comparison
-- Clarification Questions
-- Prompt Injection Protection
-- Unit Tests
-- Docker Support
+- describe a hiring or role requirement in natural language
+- receive assessment recommendations
+- compare assessment options
+- ask follow-up questions through a chat-style interface
 
----
+## Main features
 
-## Project Structure
+- FastAPI backend with REST API routes
+- Responsive chat UI served from the app itself
+- Retrieval from a local SHL catalog and ChromaDB
+- Handling for clarification and comparison requests
+- Basic prompt-injection protection
+- Automated tests with pytest
+
+## Project structure
 
 ```text
-app/
-│
-├── agent/
-├── api/
-├── rag/
-├── scraper/
-├── services/
-├── models.py
-├── config.py
-└── main.py
+app/                # main FastAPI application package
+├── agent/          # conversation planning and decision logic
+├── api/            # FastAPI routes
+├── rag/            # retrieval and vector database logic
+├── scraper/        # catalog scraping utilities
+├── services/       # service integrations
+├── static/         # CSS and JavaScript for the frontend
+├── templates/      # HTML frontend files
+├── config.py       # environment configuration
+├── main.py         # FastAPI entrypoint
+└── models.py       # request and response models
+
+data/               # local catalog and conversation data
+chroma_db/          # Chroma vector database storage
+tests/              # automated tests
+scripts/            # helper scripts for running the app and tests
+docs/               # documentation files
 ```
 
----
+## Requirements
 
-## Installation
+- Python 3.10+
+- Windows PowerShell or another terminal
+- Virtual environment recommended
 
-Clone the repository
+## Setup
 
-```bash
+1. Clone the repository
+
+```powershell
 git clone <repository-url>
-
-cd shl-assessment-agent
+cd E:\Assingment\SHL Assessment Agent
 ```
 
-Create virtual environment
+2. Create and activate a virtual environment
 
-```bash
-python -m venv venv
+```powershell
+python -m venv myenv
+myenv\Scripts\Activate.ps1
 ```
 
-Windows
+3. Install dependencies
 
-```bash
-venv\Scripts\activate
-```
-
-Linux
-
-```bash
-source venv/bin/activate
-```
-
-Install dependencies
-
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
----
-
-## Environment Variables
-
-Create a `.env`
+4. Create a `.env` file if required
 
 ```text
-MISTRAL_API_KEY=YOUR_API_KEY
-
+MISTRAL_API_KEY=your_key_here
 COLLECTION_NAME=shl_catalog
-
 CHROMA_DB_PATH=./chroma_db
-
 EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
-
 TOP_K=8
-
 MISTRAL_MODEL=mistral-small-latest
 ```
 
----
+## Run the app
 
-## Scrape SHL Catalog
+Start the backend from the project root:
 
-```bash
-python -m app.scraper.scrape
-```
-
-Creates
-
-```
-data/catalog.json
-```
-
----
-
-## Build ChromaDB
-
-```bash
-python -m app.rag.ingest
-```
-
----
-
-## Run API
-
-```bash
+```powershell
+cd E:\Assingment\SHL Assessment Agent
+myenv\Scripts\Activate.ps1
 uvicorn app.main:app --reload
 ```
 
-Open
+You can also use the helper script:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\run_server.ps1
 ```
+
+Open the app in your browser:
+
+```text
+http://127.0.0.1:8000/
+```
+
+API documentation is available at:
+
+```text
 http://127.0.0.1:8000/docs
 ```
 
----
+## API endpoints
 
-## Endpoints
+### Health check
 
-### GET /health
+```http
+GET /health
+```
 
-Returns
+Response:
 
 ```json
 {
-    "status":"ok"
+  "status": "ok"
 }
 ```
 
----
+### Chat
 
-### POST /chat
+```http
+POST /chat
+```
 
-Request
+Example request:
 
 ```json
 {
-    "messages":[
-        {
-            "role":"user",
-            "content":"Hiring Java Developer"
-        }
-    ]
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hiring a Java developer"
+    }
+  ]
 }
 ```
 
-Response
+Example response:
 
 ```json
 {
-    "reply":"Here are suitable SHL assessments.",
-
-    "recommendations":[
-        {
-            "name":"Java 8 (New)",
-            "url":"https://www.shl.com/...",
-
-            "test_type":"Knowledge"
-        }
-    ],
-
-    "end_of_conversation":false
+  "reply": "Searching the SHL catalog...",
+  "recommendations": [],
+  "end_of_conversation": false
 }
 ```
 
----
+## Optional data setup
 
-## Run Tests
+To rebuild the local catalog data:
 
-```bash
-pytest
+```powershell
+python -m app.scraper.scrape
+python -m app.rag.ingest
 ```
 
----
+## Testing
 
+Run the test suite:
+
+```powershell
+myenv\Scripts\python -m pytest -q
+```
+Or use:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\\scripts\\run_tests.ps1
+```
 ## Docker
 
-Build
+Build the image:
 
-```bash
+```powershell
 docker build -t shl-agent .
 ```
 
-Run
+Run the container:
 
-```bash
+```powershell
 docker run -p 8000:8000 shl-agent
 ```
 
----
-
-## Tech Stack
+## Technologies used
 
 - FastAPI
+- Uvicorn
+- Pydantic
 - ChromaDB
 - Sentence Transformers
-- Mistral API
 - BeautifulSoup
 - Pytest
-- Docker
-
----
-
-## Future Improvements
-
-- Cross-Encoder reranking
-- Playwright scraper
-- Redis caching
-- Conversation analytics
-- Hybrid BM25 + Vector Search
-- Streaming responses
-- LangGraph workflow
